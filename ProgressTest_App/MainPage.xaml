@@ -1,0 +1,114 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ProgressTest_App.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+    
+            <Grid HorizontalOptions="Center">
+                <Border
+                    Stroke="#5A64F0"
+                    StrokeThickness="5"
+                    BackgroundColor="White"
+                    WidthRequest="150"
+                    HeightRequest="150">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="75"/>
+                    </Border.StrokeShape>
+
+                    <Image Source="owner1.jpeg"
+                           Aspect="AspectFill"
+                           WidthRequest="140"
+                           HeightRequest="140">
+
+                        <Image.Clip>
+                            <EllipseGeometry Center="75,75" RadiusX="70" RadiusY="70" />
+                        </Image.Clip>
+
+                    </Image>
+                </Border>
+            </Grid>
+
+
+            <!-- B) CUSTOM READ MORE -->
+            <VerticalStackLayout>
+                <Label x:Name="PreviewText"
+                       Text="jungkook jeon"
+                       LineBreakMode="TailTruncation"
+                       MaxLines="2" />
+
+                <Label x:Name="ReadMoreLabel"
+                       Text="Read More"
+                       TextColor="DodgerBlue"
+                       FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnReadMoreTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label x:Name="FullText"
+                       Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+Vestibulum aliquam, ante nec interdum pretium..."
+                       IsVisible="False"
+                       LineBreakMode="WordWrap"/>
+            </VerticalStackLayout>
+
+
+            <!-- C) EQUAL WIDTH GRID -->
+            <Grid ColumnSpacing="10" RowSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <VerticalStackLayout Grid.Column="0">
+                    <Image Source="image1.jpeg" HeightRequest="70"/>
+                    <Label Text="Single#1" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1">
+                    <Image Source="image2.jpeg" HeightRequest="70"/>
+                    <Label Text="Single#2" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2">
+                    <Image Source="image3.jpeg" HeightRequest="70"/>
+                    <Label Text="Single#3" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+
+
+            <!-- D) IMAGE GALLERY GRID -->
+            <Grid ColumnSpacing="5" RowSpacing="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Row 1 -->
+                <Image Grid.Row="0" Grid.Column="0" Aspect="AspectFill" HeightRequest="110" Source="image1.jpeg"/>
+                <Image Grid.Row="0" Grid.Column="1" Aspect="AspectFill" HeightRequest="110" Source="image2.jpeg"/>
+                <Image Grid.Row="0" Grid.Column="2" Aspect="AspectFill" HeightRequest="110" Source="image3.jpeg"/>
+
+                <!-- Row 2 -->
+                <Image Grid.Row="1" Grid.Column="0" Aspect="AspectFill" HeightRequest="110" Source="image4.jpeg"/>
+                <Image Grid.Row="1" Grid.Column="1" Aspect="AspectFill" HeightRequest="110" Source="image5.jpeg"/>
+                <Image Grid.Row="1" Grid.Column="2" Aspect="AspectFill" HeightRequest="110" Source="image6.jpeg"/>
+
+                <!-- Row 3 -->
+                <Image Grid.Row="2" Grid.Column="0" Aspect="AspectFill" HeightRequest="110" Source="image7.jpeg"/>
+                <Image Grid.Row="2" Grid.Column="1" Aspect="AspectFill" HeightRequest="110" Source="image8.jpeg"/>
+                <Image Grid.Row="2" Grid.Column="2" Aspect="AspectFill" HeightRequest="110" Source="image9.jpeg"/>
+            </Grid>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
